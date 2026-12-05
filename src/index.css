@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'Space Mono', monospace;
+  --font-display: 'Bebas Neue', sans-serif;
+  --color-tactical-black: #080808;
+  --color-tactical-gray: #0a0a0a;
+  --color-tactical-gray-light: #1a1a1a;
+  --color-tactical-accent: #c9813a;
+  --color-tactical-accent-hover: #b06e2a;
+}
+
+body {
+  background-color: var(--color-tactical-black);
+  color: var(--color-tactical-accent);
+  font-family: var(--font-mono);
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Noise overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  z-index: 50;
+}
+
+/* Corner markers mixin-like classes */
+/* Usage: div class="tactical-border" */
+.tactical-border {
+  position: relative;
+  border: 1px solid var(--color-tactical-gray-light);
+  background-color: var(--color-tactical-gray);
+}
+
+.tactical-border::before,
+.tactical-border::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--color-tactical-accent);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.tactical-border::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.tactical-border::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Markdown typography overrides */
+.markdown-body {
+  color: #cfcfcf;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  font-family: var(--font-display);
+  color: var(--color-tactical-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.markdown-body h1 { font-size: 2rem; }
+.markdown-body h2 { font-size: 1.5rem; }
+.markdown-body h3 { font-size: 1.25rem; }
+.markdown-body p { margin-bottom: 1em; }
+.markdown-body ul { list-style-type: square; margin-left: 1.5em; margin-bottom: 1em; }
+.markdown-body strong { color: var(--color-tactical-accent); font-weight: bold; }
+.markdown-body hr { border-color: var(--color-tactical-gray-light); margin: 2em 0; }

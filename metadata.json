@@ -1,0 +1,8 @@
+{
+  "name": "Black Shark Track Analyzer",
+  "description": "Tactical AI-powered electronic music track analyzer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
